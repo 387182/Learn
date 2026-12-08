@@ -1,0 +1,39 @@
+# main.py
+
+def add_to_cart(cart, name, price):
+ Добавляет товар в корзину.
+    cart[name] = price
+    print(f"Товар «{name}» добавлен в корзину.")
+
+
+def remove_from_cart(cart, name):
+    Удаляет товар из корзины по названию.
+    if name in cart:
+        del cart[name]
+        print(f"Товар «{name}» удалён из корзины.")
+    else:
+        print(f"Товара «{name}» нет в корзине.")
+
+
+def show_cart(cart):
+    Выводит все товары в корзине.
+    if not cart:
+        print("Корзина пуста.")
+        return
+
+    print("Товары в корзине:")
+    for name, price in cart.items():
+        print(f"- {name}: {price} ₽")
+
+
+if __name__ == "__main__":
+    cart = {}
+
+    add_to_cart(cart, "Футболка", 1500)
+    add_to_cart(cart, "Худи", 4200)
+
+    show_cart(cart)
+
+    remove_from_cart(cart, "Футболка")
+    show_cart(cart)
+    SSSS
