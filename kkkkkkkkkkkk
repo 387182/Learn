@@ -1,0 +1,23 @@
+from decimal import Decimal, ROUND_HALF_UP
+
+PROMO_CODES = {
+    "SALE10": Decimal("0.10"),  # скидка 10%
+    "SALE20": Decimal("0.20"),  # скидка 20%
+}
+
+
+def apply_sale(cart_total, promo_code):
+    total = Decimal(str(cart_total))
+    discount = PROMO_CODES.get(promo_code.strip().upper())
+
+    if discount is None:
+        return total.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+    discounted_total = total * (1 - discount)
+    return discounted_total.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
+# Пример
+cart_total = Decimal("1500.00")
+final_total = apply_sale(cart_total, "SALE10")
+print(final_total)  # 1350.00
